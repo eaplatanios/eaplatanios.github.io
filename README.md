@@ -27,6 +27,19 @@ After you are done, you can deploy it to [GitHub Pages](https://pages.github.com
 $ ./bin/deploy
 ```
 
+For this website, the build needs Ruby 2.7.8 (installed with [rbenv](https://github.com/rbenv/rbenv)) and a UTF-8
+locale, because Sass otherwise fails on a non-ASCII character in `_sass/mdb/core/_variables.scss`. Deploy with:
+
+```bash
+$ LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 RBENV_VERSION=2.7.8 ./bin/deploy
+```
+
+If `bundle install` fails to compile the `unicode` gem, install the gems with:
+
+```bash
+$ BUNDLE_BUILD__UNICODE="--with-cflags=-Wno-error=incompatible-function-pointer-types" RBENV_VERSION=2.7.8 bundle install
+```
+
 ## Features
 
 Emphasis on whitespace, transparency, and academic usage: [theme demo](https://alshedivat.github.io/al-folio/).
